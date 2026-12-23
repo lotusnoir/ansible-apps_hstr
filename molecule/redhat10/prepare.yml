@@ -2,6 +2,8 @@
 - name: Prepare
   hosts: all
   gather_facts: true
+  gather_subset: ['!all']
+
   pre_tasks:
     - name: Update apt cache.
       ansible.builtin.apt:
@@ -13,12 +15,24 @@
       delay: 10
       when: ansible_facts.os_family == 'Debian'
 
-    - name: Start dbus for oraclelinux9
-      ansible.builtin.systemd:
-        name: dbus
-        state: started
-        enabled: true
-      when: ansible_facts.os_family == 'RedHat' and (ansible_facts.distribution_major_version | int) >= 9
+    - name: Create test users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        home: "{{ item.home }}"
+        shell: /bin/bash
+      loop:
+        - {name: listed, home: /srv/listed}
+        - {name: found, home: /home/found}
 
-  roles:
-    - role: lotusnoir.system_repo_epel
+    - name: Remove .bashrc of the listed user
+      ansible.builtin.file:
+        path: /srv/listed/.bashrc
+        state: absent
+
+    - name: Create .bashrc of the found user
+      ansible.builtin.copy:
+        content: "# kept\n"
+        dest: /home/found/.bashrc
+        owner: found
+        group: found
+        mode: "0600"
