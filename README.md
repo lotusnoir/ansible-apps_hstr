@@ -31,6 +31,29 @@ The configuration added to `.bashrc` is the one printed by the installed version
 | OracleLinux | 8, 9, 10 |
 | RedHat | 8, 9, 10 |
 
+## Benchmark
+
+Mean time spent in the role during its CI tests, in a container. The second run has nothing to change.
+
+| Distribution | First run | Second run | Tests |
+|--------------|----------:|-----------:|------:|
+| debian11 | 31.3 s | 24.9 s | 1 |
+| debian12 | 35.5 s | 27.2 s | 1 |
+| debian13 | 35.6 s | 25.1 s | 1 |
+| oraclelinux10 | 13.7 s | 11.6 s | 1 |
+| oraclelinux8 | 57.2 s | 42.6 s | 1 |
+| oraclelinux9 | 41.9 s | 26.2 s | 1 |
+| redhat10 | 16.5 s | 14.2 s | 1 |
+| redhat8 | 36.0 s | 30.1 s | 1 |
+| redhat9 | 28.7 s | 20.8 s | 1 |
+| rocky10 | 32.7 s | 12.8 s | 1 |
+| rocky8 | 37.0 s | 24.3 s | 1 |
+| rocky9 | 72.8 s | 22.6 s | 1 |
+| ubuntu22 | 38.8 s | 29.4 s | 1 |
+| ubuntu24 | 37.5 s | 24.6 s | 1 |
+| ubuntu26 | 45.4 s | 30.3 s | 1 |
+| **Mean** | **37.4 s** | **24.4 s** | 15 |
+
 ## Role variables
 
 See [variables](/defaults/main.yml) for the full list with raw defaults.
